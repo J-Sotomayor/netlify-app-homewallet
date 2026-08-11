@@ -44,7 +44,8 @@ test("keeps release metadata, download storage, and brand assets configured", as
   assert.match(page, /HomeWallet-v1\.0\.1-Android-arm64\.apk/);
   assert.match(page, /AES-256-GCM/);
   assert.match(worker, /APK_BUCKET\.get\("HomeWallet-v1\.0\.1-Android-arm64\.apk"\)/);
-  assert.match(worker, /097edf7b07cc821e5d263356e6958938334eb1a4124083de925cde24561f2a64/);
+  assert.match(worker, /application\/vnd\.android\.package-archive/);
+  assert.doesNotMatch(worker, /release-upload|APK_UPLOAD_TOKEN/);
   assert.deepEqual(JSON.parse(hosting), {
     project_id: "appgprj_6a7b50df6fc88191a3c184fefe251fb5",
     d1: null,

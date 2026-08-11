@@ -6,7 +6,6 @@ interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   APK_BUCKET: R2Bucket;
-  APK_UPLOAD_TOKEN?: string;
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
@@ -48,29 +47,6 @@ const worker = {
       headers.set("cache-control", "public, max-age=3600");
       headers.set("x-content-type-options", "nosniff");
       return new Response(request.method === "HEAD" ? null : object.body, { headers });
-    }
-
-    // Temporary authenticated route used only to seed the release artifact.
-    // It is removed from the final published version after the first upload.
-    if (url.pathname === "/internal/release-upload" && request.method === "PUT") {
-      if (!env.APK_UPLOAD_TOKEN || request.headers.get("x-upload-token") !== env.APK_UPLOAD_TOKEN) {
-        return new Response("Not found", { status: 404 });
-      }
-      const bytes = await request.arrayBuffer();
-      const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)))
-        .map((byte) => byte.toString(16).padStart(2, "0"))
-        .join("");
-      if (digest !== "097edf7b07cc821e5d263356e6958938334eb1a4124083de925cde24561f2a64") {
-        return Response.json({ error: "checksum_mismatch" }, { status: 400 });
-      }
-      await env.APK_BUCKET.put("HomeWallet-v1.0.1-Android-arm64.apk", bytes, {
-        httpMetadata: {
-          contentType: "application/vnd.android.package-archive",
-          contentDisposition: 'attachment; filename="HomeWallet-v1.0.1-Android-arm64.apk"',
-        },
-        customMetadata: { version: "1.0.1", sha256: digest },
-      });
-      return Response.json({ ok: true, size: bytes.byteLength, sha256: digest });
     }
 
     if (url.pathname === "/_vinext/image") {
