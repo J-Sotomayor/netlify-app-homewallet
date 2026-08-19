@@ -31,7 +31,7 @@ const worker = {
     const url = new URL(request.url);
 
     if (url.pathname === "/download/homewallet.apk" && (request.method === "GET" || request.method === "HEAD")) {
-      const object = await env.APK_BUCKET.get("HomeWallet-v1.0.1-Android-arm64.apk");
+      const object = await env.APK_BUCKET.get("HomeWallet-1.0.16-final.apk");
       if (!object) {
         return new Response("La descarga estará disponible en unos instantes.", {
           status: 503,
@@ -42,7 +42,7 @@ const worker = {
       const headers = new Headers();
       object.writeHttpMetadata(headers);
       headers.set("content-type", "application/vnd.android.package-archive");
-      headers.set("content-disposition", 'attachment; filename="HomeWallet-v1.0.1-Android-arm64.apk"');
+      headers.set("content-disposition", 'attachment; filename="HomeWallet-1.0.16-final.apk"');
       headers.set("content-length", object.size.toString());
       headers.set("cache-control", "public, max-age=3600");
       headers.set("x-content-type-options", "nosniff");

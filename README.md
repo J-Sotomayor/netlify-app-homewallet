@@ -28,17 +28,14 @@ El repositorio incluye `netlify.toml`; Netlify ejecutará automáticamente:
 npm run build:netlify
 ```
 
-La salida publicable se genera en `netlify-dist`. Para habilitar la descarga del
-APK se puede usar una de estas opciones:
+La salida publicable se genera en `netlify-dist`. La versión 1.0.16 del APK está
+incluida como `public/download/homewallet.apk`, por lo que Netlify la publica
+junto con la página.
 
-1. Añadir el archivo como `public/download/homewallet.apk` antes de compilar.
-2. Configurar en Netlify la variable de entorno `HOMEWALLET_APK_URL` con la URL
-   HTTPS pública del APK.
+Opcionalmente, se puede configurar en Netlify la variable de entorno
+`HOMEWALLET_APK_URL` con una URL HTTPS pública para servir el APK desde un CDN u
+otro almacenamiento sin cambiar el código.
 
-Si no se configura ninguna de las dos, la página se publica correctamente, pero
-el enlace de descarga no encontrará el archivo.
-
-El APK se sirve desde el almacenamiento de objetos configurado mediante el
-binding lógico `APK_BUCKET` de `.openai/hosting.json`; no se guarda dentro del
-repositorio ni del paquete de Sites. Esa configuración es independiente de la
-salida estática para Netlify.
+En Sites, la misma versión se sirve desde el almacenamiento de objetos configurado
+mediante el binding lógico `APK_BUCKET` de `.openai/hosting.json`. Esa configuración
+es independiente de la salida estática para Netlify.

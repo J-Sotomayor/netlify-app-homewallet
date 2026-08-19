@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 async function render() {
@@ -41,9 +41,11 @@ test("keeps release metadata, download storage, and brand assets configured", as
 
   assert.match(layout, /HomeWallet \| Finanzas claras para tu hogar/);
   assert.match(layout, /locale: "es_EC"/);
-  assert.match(page, /HomeWallet-v1\.0\.1-Android-arm64\.apk/);
+  assert.match(page, /HomeWallet-1\.0\.16-final\.apk/);
+  assert.match(page, /Versión 1\.0\.16/);
+  assert.match(page, /97,9 MB/);
   assert.match(page, /AES-256-GCM/);
-  assert.match(worker, /APK_BUCKET\.get\("HomeWallet-v1\.0\.1-Android-arm64\.apk"\)/);
+  assert.match(worker, /APK_BUCKET\.get\("HomeWallet-1\.0\.16-final\.apk"\)/);
   assert.match(worker, /application\/vnd\.android\.package-archive/);
   assert.doesNotMatch(worker, /release-upload|APK_UPLOAD_TOKEN/);
   assert.deepEqual(JSON.parse(hosting), {
@@ -57,6 +59,7 @@ test("keeps release metadata, download storage, and brand assets configured", as
     access(new URL("../public/assets/homewallet-app-icon.png", import.meta.url)),
     access(new URL("../public/assets/homewallet-dashboard.png", import.meta.url)),
     access(new URL("../public/assets/homewallet-social-preview.png", import.meta.url)),
+    access(new URL("../public/download/homewallet.apk", import.meta.url)),
   ]);
 });
 
@@ -74,5 +77,13 @@ test("generates a self-contained static entry point for Netlify", async () => {
   await Promise.all([
     access(new URL("../netlify-dist/_next/static", import.meta.url)),
     access(new URL("../netlify-dist/assets/homewallet-logo.svg", import.meta.url)),
+    access(new URL("../netlify-dist/download/homewallet.apk", import.meta.url)),
   ]);
+
+  const [sourceApk, publishedApk] = await Promise.all([
+    stat(new URL("../public/download/homewallet.apk", import.meta.url)),
+    stat(new URL("../netlify-dist/download/homewallet.apk", import.meta.url)),
+  ]);
+  assert.equal(sourceApk.size, 102_650_256);
+  assert.equal(publishedApk.size, sourceApk.size);
 });

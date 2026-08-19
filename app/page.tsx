@@ -76,7 +76,7 @@ function DownloadButton({ compact = false }: { compact?: boolean }) {
     <a
       className={compact ? "button button-small" : "button button-primary"}
       href={apkDownloadUrl}
-      download="HomeWallet-v1.0.1-Android-arm64.apk"
+      download="HomeWallet-1.0.16-final.apk"
     >
       <span aria-hidden="true">↓</span>
       Descargar para Android
@@ -102,7 +102,7 @@ export default function Home() {
 
       <section className="hero" id="inicio">
         <div className="hero-copy">
-          <div className="eyebrow"><span /> Versión 1.0.1 disponible</div>
+          <div className="eyebrow"><span /> Versión 1.0.16 disponible</div>
           <h1>El dinero del hogar, <em>claro para todos.</em></h1>
           <p className="hero-lead">
             Organiza ingresos, gastos, ahorros y metas junto a las personas que más importan.
@@ -114,7 +114,7 @@ export default function Home() {
           </div>
           <div className="download-meta" aria-label="Información de la descarga">
             <span>✓ Android 6+</span>
-            <span>✓ 38,5 MB</span>
+            <span>✓ 97,9 MB</span>
             <span>✓ APK firmado</span>
           </div>
         </div>
@@ -275,7 +275,7 @@ export default function Home() {
         </div>
         <div className="install-cta">
           <DownloadButton />
-          <p>Versión 1.0.1 · Android ARM64 · 38,5 MB</p>
+          <p>Versión 1.0.16 · Android ARM64 · 97,9 MB</p>
         </div>
       </section>
 
@@ -304,7 +304,7 @@ export default function Home() {
       <footer>
         <Image src="/assets/homewallet-logo.svg" alt="HomeWallet" width={184} height={44} />
         <p>Finanzas colaborativas, claras y seguras para hogares, parejas y grupos.</p>
-        <div><span>Versión 1.0.1</span><span>Android</span><span>© 2026 HomeWallet</span></div>
+        <div><span>Versión 1.0.16</span><span>Android</span><span>© 2026 HomeWallet</span></div>
       </footer>
     </main>
   );
