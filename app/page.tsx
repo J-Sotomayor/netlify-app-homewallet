@@ -1,5 +1,8 @@
 import Image from "next/image";
 
+const apkDownloadUrl =
+  process.env.HOMEWALLET_APK_URL?.trim() || "/download/homewallet.apk";
+
 const features = [
   {
     icon: "↙",
@@ -72,7 +75,7 @@ function DownloadButton({ compact = false }: { compact?: boolean }) {
   return (
     <a
       className={compact ? "button button-small" : "button button-primary"}
-      href="/download/homewallet.apk"
+      href={apkDownloadUrl}
       download="HomeWallet-v1.0.1-Android-arm64.apk"
     >
       <span aria-hidden="true">↓</span>

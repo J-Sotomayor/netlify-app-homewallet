@@ -59,3 +59,20 @@ test("keeps release metadata, download storage, and brand assets configured", as
     access(new URL("../public/assets/homewallet-social-preview.png", import.meta.url)),
   ]);
 });
+
+test("generates a self-contained static entry point for Netlify", async () => {
+  const html = await readFile(
+    new URL("../netlify-dist/index.html", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(html, /<title>HomeWallet \| Finanzas claras para tu hogar<\/title>/i);
+  assert.match(html, /href="\/download\/homewallet\.apk"/);
+  assert.match(html, /src="\/assets\/homewallet-dashboard\.png"/);
+  assert.doesNotMatch(html, /\/_next\/image\?/);
+
+  await Promise.all([
+    access(new URL("../netlify-dist/_next/static", import.meta.url)),
+    access(new URL("../netlify-dist/assets/homewallet-logo.svg", import.meta.url)),
+  ]);
+});
