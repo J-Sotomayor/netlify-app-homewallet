@@ -1,7 +1,8 @@
 import Image from "next/image";
 
+const apkFileName = "HomeWallet-1.0.16+17-release.apk";
 const apkDownloadUrl =
-  process.env.HOMEWALLET_APK_URL?.trim() || "/download/homewallet.apk";
+  process.env.HOMEWALLET_APK_URL?.trim() || `/download/${apkFileName}`;
 
 const features = [
   {
@@ -76,7 +77,7 @@ function DownloadButton({ compact = false }: { compact?: boolean }) {
     <a
       className={compact ? "button button-small" : "button button-primary"}
       href={apkDownloadUrl}
-      download="HomeWallet-1.0.16-final.apk"
+      download={apkFileName}
     >
       <span aria-hidden="true">↓</span>
       Descargar para Android
@@ -114,7 +115,7 @@ export default function Home() {
           </div>
           <div className="download-meta" aria-label="Información de la descarga">
             <span>✓ Android 6+</span>
-            <span>✓ 97,9 MB</span>
+            <span>✓ 98,0 MB</span>
             <span>✓ APK firmado</span>
           </div>
         </div>
@@ -275,7 +276,7 @@ export default function Home() {
         </div>
         <div className="install-cta">
           <DownloadButton />
-          <p>Versión 1.0.16 · Android ARM64 · 97,9 MB</p>
+          <p>Versión 1.0.16 (compilación 17) · Android ARM64 · 98,0 MB</p>
         </div>
       </section>
 

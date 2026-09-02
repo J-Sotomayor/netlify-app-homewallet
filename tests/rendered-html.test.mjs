@@ -26,7 +26,7 @@ test("server-renders the complete HomeWallet landing page", async () => {
   assert.match(html, /Requisitos/);
   assert.match(html, /Android 6\.0 o posterior/);
   assert.match(html, /Android 10 o posterior/);
-  assert.match(html, /href="\/download\/homewallet\.apk"/);
+  assert.match(html, /href="\/download\/HomeWallet-1\.0\.16\+17-release\.apk"/);
   assert.match(html, /homewallet-social-preview\.png/);
   assert.doesNotMatch(html, /Your site is taking shape|Starter Project|codex-preview/i);
 });
@@ -41,11 +41,13 @@ test("keeps release metadata, download storage, and brand assets configured", as
 
   assert.match(layout, /HomeWallet \| Finanzas claras para tu hogar/);
   assert.match(layout, /locale: "es_EC"/);
-  assert.match(page, /HomeWallet-1\.0\.16-final\.apk/);
+  assert.match(page, /HomeWallet-1\.0\.16\+17-release\.apk/);
   assert.match(page, /Versión 1\.0\.16/);
-  assert.match(page, /97,9 MB/);
+  assert.match(page, /compilación 17/);
+  assert.match(page, /98,0 MB/);
   assert.match(page, /AES-256-GCM/);
-  assert.match(worker, /APK_BUCKET\.get\("HomeWallet-1\.0\.16-final\.apk"\)/);
+  assert.match(worker, /APK_BUCKET\.get\(apkFileName\)/);
+  assert.match(worker, /`\/download\/\$\{apkFileName\}`/);
   assert.match(worker, /application\/vnd\.android\.package-archive/);
   assert.doesNotMatch(worker, /release-upload|APK_UPLOAD_TOKEN/);
   assert.deepEqual(JSON.parse(hosting), {
@@ -59,7 +61,7 @@ test("keeps release metadata, download storage, and brand assets configured", as
     access(new URL("../public/assets/homewallet-app-icon.png", import.meta.url)),
     access(new URL("../public/assets/homewallet-dashboard.png", import.meta.url)),
     access(new URL("../public/assets/homewallet-social-preview.png", import.meta.url)),
-    access(new URL("../public/download/homewallet.apk", import.meta.url)),
+    access(new URL("../public/download/HomeWallet-1.0.16+17-release.apk", import.meta.url)),
   ]);
 });
 
@@ -70,20 +72,20 @@ test("generates a self-contained static entry point for Netlify", async () => {
   );
 
   assert.match(html, /<title>HomeWallet \| Finanzas claras para tu hogar<\/title>/i);
-  assert.match(html, /href="\/download\/homewallet\.apk"/);
+  assert.match(html, /href="\/download\/HomeWallet-1\.0\.16\+17-release\.apk"/);
   assert.match(html, /src="\/assets\/homewallet-dashboard\.png"/);
   assert.doesNotMatch(html, /\/_next\/image\?/);
 
   await Promise.all([
     access(new URL("../netlify-dist/_next/static", import.meta.url)),
     access(new URL("../netlify-dist/assets/homewallet-logo.svg", import.meta.url)),
-    access(new URL("../netlify-dist/download/homewallet.apk", import.meta.url)),
+    access(new URL("../netlify-dist/download/HomeWallet-1.0.16+17-release.apk", import.meta.url)),
   ]);
 
   const [sourceApk, publishedApk] = await Promise.all([
-    stat(new URL("../public/download/homewallet.apk", import.meta.url)),
-    stat(new URL("../netlify-dist/download/homewallet.apk", import.meta.url)),
+    stat(new URL("../public/download/HomeWallet-1.0.16+17-release.apk", import.meta.url)),
+    stat(new URL("../netlify-dist/download/HomeWallet-1.0.16+17-release.apk", import.meta.url)),
   ]);
-  assert.equal(sourceApk.size, 102_650_256);
+  assert.equal(sourceApk.size, 102_732_200);
   assert.equal(publishedApk.size, sourceApk.size);
 });

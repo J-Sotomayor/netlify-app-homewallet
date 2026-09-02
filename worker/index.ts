@@ -20,6 +20,12 @@ interface ExecutionContext {
   passThroughOnException(): void;
 }
 
+const apkFileName = "HomeWallet-1.0.16+17-release.apk";
+const apkDownloadPaths = new Set([
+  "/download/homewallet.apk",
+  `/download/${apkFileName}`,
+]);
+
 // Image security config. SVG sources with .svg extension auto-skip the
 // optimization endpoint on the client side (served directly, no proxy).
 // To route SVGs through the optimizer (with security headers), set
@@ -30,8 +36,8 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === "/download/homewallet.apk" && (request.method === "GET" || request.method === "HEAD")) {
-      const object = await env.APK_BUCKET.get("HomeWallet-1.0.16-final.apk");
+    if (apkDownloadPaths.has(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
+      const object = await env.APK_BUCKET.get(apkFileName);
       if (!object) {
         return new Response("La descarga estará disponible en unos instantes.", {
           status: 503,
@@ -42,7 +48,7 @@ const worker = {
       const headers = new Headers();
       object.writeHttpMetadata(headers);
       headers.set("content-type", "application/vnd.android.package-archive");
-      headers.set("content-disposition", 'attachment; filename="HomeWallet-1.0.16-final.apk"');
+      headers.set("content-disposition", `attachment; filename="${apkFileName}"`);
       headers.set("content-length", object.size.toString());
       headers.set("cache-control", "public, max-age=3600");
       headers.set("x-content-type-options", "nosniff");
