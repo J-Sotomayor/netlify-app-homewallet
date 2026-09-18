@@ -20,11 +20,8 @@ interface ExecutionContext {
   passThroughOnException(): void;
 }
 
-const apkFileName = "HomeWallet-1.0.16+17-release.apk";
-const apkDownloadPaths = new Set([
-  "/download/homewallet.apk",
-  `/download/${apkFileName}`,
-]);
+const apkFileName = "HomeWallet-v1.0.16.apk";
+const apkDownloadPath = `/download/${apkFileName}`;
 
 // Image security config. SVG sources with .svg extension auto-skip the
 // optimization endpoint on the client side (served directly, no proxy).
@@ -36,7 +33,7 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (apkDownloadPaths.has(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
+    if (url.pathname === apkDownloadPath && (request.method === "GET" || request.method === "HEAD")) {
       const object = await env.APK_BUCKET.get(apkFileName);
       if (!object) {
         return new Response("La descarga estará disponible en unos instantes.", {

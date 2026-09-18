@@ -30,12 +30,8 @@ npm run build:netlify
 
 La salida publicable se genera en `netlify-dist`. La versión 1.0.16,
 compilación 17, está incluida como
-`public/download/HomeWallet-1.0.16+17-release.apk`, por lo que Netlify la
+`public/download/HomeWallet-v1.0.16.apk`, por lo que Netlify la
 publica junto con la página.
-
-Opcionalmente, se puede configurar en Netlify la variable de entorno
-`HOMEWALLET_APK_URL` con una URL HTTPS pública para servir el APK desde un CDN u
-otro almacenamiento sin cambiar el código.
 
 En Sites, la misma versión se sirve desde el almacenamiento de objetos configurado
 mediante el binding lógico `APK_BUCKET` de `.openai/hosting.json`. Esa configuración

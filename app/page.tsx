@@ -1,8 +1,7 @@
 import Image from "next/image";
 
-const apkFileName = "HomeWallet-1.0.16+17-release.apk";
-const apkDownloadUrl =
-  process.env.HOMEWALLET_APK_URL?.trim() || `/download/${apkFileName}`;
+const apkFileName = "HomeWallet-v1.0.17.apk";
+const apkDownloadUrl = `/download/${apkFileName}`;
 
 const features = [
   {
@@ -103,7 +102,7 @@ export default function Home() {
 
       <section className="hero" id="inicio">
         <div className="hero-copy">
-          <div className="eyebrow"><span /> Versión 1.0.16 disponible</div>
+          <div className="eyebrow"><span /> Versión 1.0.17 disponible</div>
           <h1>El dinero del hogar, <em>claro para todos.</em></h1>
           <p className="hero-lead">
             Organiza ingresos, gastos, ahorros y metas junto a las personas que más importan.
@@ -260,7 +259,7 @@ export default function Home() {
           </article>
         </div>
         <p className="requirements-note">
-          <strong>Importante:</strong> el APK de Android no se instala en iPhone. La versión de iOS se encuentra en validación independiente.
+          <strong>Importante:</strong> El archivo APK corresponde exclusivamente a la distribución para dispositivos Android. La versión de iOS fue validada de manera independiente mediante las pruebas funcionales correspondientes, verificando la correcta ejecución de HomeWallet en dicho entorno.
         </p>
       </section>
 
@@ -276,7 +275,7 @@ export default function Home() {
         </div>
         <div className="install-cta">
           <DownloadButton />
-          <p>Versión 1.0.16 (compilación 17) · Android ARM64 · 98,0 MB</p>
+          <p>Versión 1.0.17 (compilación 18) · Android ARM64 · 98,0 MB</p>
         </div>
       </section>
 
@@ -287,7 +286,7 @@ export default function Home() {
           <details open><summary>¿Por qué Android muestra una advertencia?</summary><p>Como la instalación se realiza desde esta web y no desde Google Play, Android solicita que confirmes la fuente. Descarga el archivo únicamente desde este sitio oficial.</p></details>
           <details><summary>¿Mis datos quedan visibles para otros?</summary><p>No. El acceso depende de tu cuenta, el hogar al que perteneces y tu rol. La información financiera compartida se cifra antes de sincronizarse.</p></details>
           <details><summary>¿La app funciona sin internet?</summary><p>Algunas pantallas pueden conservar información reciente, pero necesitas internet para iniciar sesión, sincronizar cambios, recibir invitaciones y mantener el hogar actualizado.</p></details>
-          <details><summary>¿Puedo instalarla en iPhone?</summary><p>No con este archivo. Los iPhone usan una compilación iOS distinta; esa versión está preparada a nivel de proyecto y se encuentra en etapa de compilación y validación.</p></details>
+          <details><summary>¿Puedo instalarla en iPhone?</summary><p>No con este archivo APK, ya que corresponde exclusivamente a Android. Los dispositivos iPhone utilizan una compilación específica para iOS, cuya versión de HomeWallet fue validada de manera independiente mediante las pruebas funcionales correspondientes.</p></details>
           <details><summary>¿Cómo recibiré futuras actualizaciones?</summary><p>Publicaremos nuevos APK firmados en esta misma web. Android podrá instalarlos sobre la versión actual sin borrar tus datos.</p></details>
           <details><summary>¿Qué pasa si mi celular es de 32 bits?</summary><p>Esta descarga es ARM64. Si el dispositivo es exclusivamente de 32 bits, necesitaremos entregarte la variante armeabi-v7a disponible para equipos antiguos.</p></details>
         </div>
@@ -305,8 +304,149 @@ export default function Home() {
       <footer>
         <Image src="/assets/homewallet-logo.svg" alt="HomeWallet" width={184} height={44} />
         <p>Finanzas colaborativas, claras y seguras para hogares, parejas y grupos.</p>
-        <div><span>Versión 1.0.16</span><span>Android</span><span>© 2026 HomeWallet</span></div>
+        <div><span>Versión 1.0.17</span><span>Android</span><span>© 2026 HomeWallet</span></div>
       </footer>
+    
+      <section
+        id="release-security"
+        style={{
+          maxWidth: "1100px",
+          margin: "0 auto",
+          padding: "48px 24px",
+        }}
+      >
+        <div style={{ marginBottom: "32px" }}>
+          <p style={{ fontWeight: 700, marginBottom: "8px" }}>
+            DISTRIBUCIÓN SEGURA
+          </p>
+
+          <h2>Seguridad y control de la release</h2>
+
+          <p>
+            La versión publicada de HomeWallet cuenta con controles de
+            integridad, trazabilidad y un procedimiento definido para el
+            reemplazo de versiones.
+          </p>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gap: "24px",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+          }}
+        >
+          <article>
+            <h3>Verificación de integridad</h3>
+
+            <p>
+              <strong>Versión:</strong> 1.0.17
+            </p>
+
+            <p>
+              <strong>Compilación:</strong> 18
+            </p>
+
+            <p>
+              <strong>Archivo:</strong> HomeWallet-v1.0.17.apk
+            </p>
+
+            <p>
+              <strong>Algoritmo:</strong> SHA-256
+            </p>
+
+            <p style={{ overflowWrap: "anywhere" }}>
+              <strong>SHA-256:</strong><br />
+              <code>
+                3538FB4FB8E61293540F5FBCDDCB4C1BC28305A1F44698E12D204033240C9FB9
+              </code>
+            </p>
+
+            <p>
+              El APK fue firmado digitalmente y su firma fue verificada antes
+              de su publicación. El valor SHA-256 permite comprobar que el
+              archivo descargado no haya sido modificado.
+            </p>
+          </article>
+
+          <article>
+            <h3>Registro de cambios</h3>
+
+            <p>
+              <strong>HomeWallet 1.0.17 — Release final</strong>
+            </p>
+
+            <ul>
+              <li>
+                Incorporación de una guía interactiva inicial para nuevos
+                usuarios.
+              </li>
+              <li>
+                Ajustes derivados de las pruebas de aceptación de usuario.
+              </li>
+              <li>
+                Verificaciones técnicas finales de la aplicación.
+              </li>
+              <li>
+                Validación de reglas de seguridad de Cloud Firestore y
+                Firebase Storage.
+              </li>
+              <li>
+                Generación y verificación del APK final firmado.
+              </li>
+            </ul>
+
+            <p>
+              La versión 1.0.16 se conserva únicamente como antecedente
+              histórico de etapas previas de validación.
+            </p>
+          </article>
+
+          <article>
+            <h3>Revocación y reemplazo</h3>
+
+            <p>
+              Si una versión publicada presenta un defecto crítico, una
+              vulnerabilidad, una alteración del APK o cualquier problema que
+              pueda comprometer a los usuarios, se aplicará el siguiente
+              procedimiento:
+            </p>
+
+            <ol>
+              <li>
+                Retirar inmediatamente el APK afectado del sitio oficial.
+              </li>
+              <li>
+                Identificar documentalmente la versión como retirada o
+                reemplazada.
+              </li>
+              <li>
+                Corregir la incidencia y generar una nueva versión con un
+                número de versión y compilación superiores.
+              </li>
+              <li>
+                Ejecutar nuevamente las pruebas técnicas y de seguridad
+                correspondientes.
+              </li>
+              <li>
+                Verificar la firma digital del nuevo APK.
+              </li>
+              <li>
+                Calcular y publicar un nuevo SHA-256.
+              </li>
+              <li>
+                Sustituir el APK anterior en el sitio oficial y actualizar el
+                registro de cambios y la documentación de trazabilidad.
+              </li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
     </main>
   );
 }
+
+
+
+
